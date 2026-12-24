@@ -158,7 +158,6 @@ int verifierVictoire(char grille[3][3], char symbole)
 
     return 0;
 }
-/* Ordinateur V1 : joue au hasard dans une case libre. */
 /* Ordinateur V2 : gagner, bloquer, centre, coin, puis hasard. */
 void jouerCoupOrdinateur(char grille[3][3])
 {
@@ -272,117 +271,117 @@ int main(void)
         choix = (int)valeur;
 
         if (choix == 1)
+        {
+            lireNom(nom1, "Nom du joueur 1 (X) : ");
+            lireNom(nom2, "Nom du joueur 2 (O) : ");
+
+            initialiserGrille(grille);
+            afficherGrille(grille);
+
+            int joueurActuel = rand() % 2;
+            printf("%s commence !\n\n",
+                   joueurActuel == 0 ? nom1 : nom2);
+            for (int tour = 0; tour < 9; tour++)
             {
-              lireNom(nom1, "Nom du joueur 1 (X) : ");
-              lireNom(nom2, "Nom du joueur 2 (O) : ");
-
-              initialiserGrille(grille);
-              afficherGrille(grille);
-
-              int joueurActuel = rand() % 2;
-              printf("%s commence !\n\n",
-              joueurActuel == 0 ? nom1 : nom2);
-              for (int tour = 0; tour < 9; tour++)
-              {
                 char symbole = joueurActuel == 0 ? 'X' : 'O';
                 const char *nomActuel = joueurActuel == 0 ? nom1 : nom2;
                 int x;
                 int y;
 
                 while (1)
-              {
-                printf("Au tour de %s (%c)\n", nomActuel, symbole);
-                x = lireCoordonnee("Colonne X (1-3) : ");
-                y = lireCoordonnee("Ligne Y (1-3) : ");
-
-               if (grille[y - 1][x - 1] == ' ')
-                 {
-                  break;
-                 }
-
-              printf("Erreur : cette case est deja prise.\n\n");
-              }
-
-              grille[y - 1][x - 1] = symbole;
-afficherGrille(grille);
-
-if (verifierVictoire(grille, symbole))
-{
-  printf("%s gagne !\n\n", nomActuel);
-  break;
-}
-
-if (tour == 8)
-{
-  printf("Match nul !\n\n");
-  break;
-}
-
-joueurActuel = 1 - joueurActuel;
-              }
-            }
-        
-        else if (choix == 2)
-{
-    lireNom(nom1, "Votre nom (X) : ");
-    strcpy(nom2, "Ordinateur");
-
-    initialiserGrille(grille);
-    afficherGrille(grille);
-
-    int joueurActuel = rand() % 2;
-    printf("%s commence !\n\n",
-           joueurActuel == 0 ? nom1 : nom2);
-
-    for (int tour = 0; tour < 9; tour++)
-    {
-        char symbole = joueurActuel == 0 ? 'X' : 'O';
-        const char *nomActuel = joueurActuel == 0 ? nom1 : nom2;
-
-        if (joueurActuel == 0)
-        {
-            int x;
-            int y;
-
-            while (1)
-            {
-                printf("Au tour de %s (%c)\n", nomActuel, symbole);
-                x = lireCoordonnee("Colonne X (1-3) : ");
-                y = lireCoordonnee("Ligne Y (1-3) : ");
-
-                if (grille[y - 1][x - 1] == ' ')
                 {
+                    printf("Au tour de %s (%c)\n", nomActuel, symbole);
+                    x = lireCoordonnee("Colonne X (1-3) : ");
+                    y = lireCoordonnee("Ligne Y (1-3) : ");
+
+                    if (grille[y - 1][x - 1] == ' ')
+                    {
+                        break;
+                    }
+
+                    printf("Erreur : cette case est deja prise.\n\n");
+                }
+
+                grille[y - 1][x - 1] = symbole;
+                afficherGrille(grille);
+
+                if (verifierVictoire(grille, symbole))
+                {
+                    printf("%s gagne !\n\n", nomActuel);
                     break;
                 }
 
-                printf("Erreur : cette case est deja prise.\n\n");
+                if (tour == 8)
+                {
+                    printf("Match nul !\n\n");
+                    break;
+                }
+
+                joueurActuel = 1 - joueurActuel;
             }
-
-            grille[y - 1][x - 1] = symbole;
         }
-        else
+
+        else if (choix == 2)
         {
-            printf("Au tour de l'ordinateur (O)\n");
-            jouerCoupOrdinateur(grille);
+            lireNom(nom1, "Votre nom (X) : ");
+            strcpy(nom2, "Ordinateur");
+
+            initialiserGrille(grille);
+            afficherGrille(grille);
+
+            int joueurActuel = rand() % 2;
+            printf("%s commence !\n\n",
+                   joueurActuel == 0 ? nom1 : nom2);
+
+            for (int tour = 0; tour < 9; tour++)
+            {
+                char symbole = joueurActuel == 0 ? 'X' : 'O';
+                const char *nomActuel = joueurActuel == 0 ? nom1 : nom2;
+
+                if (joueurActuel == 0)
+                {
+                    int x;
+                    int y;
+
+                    while (1)
+                    {
+                        printf("Au tour de %s (%c)\n", nomActuel, symbole);
+                        x = lireCoordonnee("Colonne X (1-3) : ");
+                        y = lireCoordonnee("Ligne Y (1-3) : ");
+
+                        if (grille[y - 1][x - 1] == ' ')
+                        {
+                            break;
+                        }
+
+                        printf("Erreur : cette case est deja prise.\n\n");
+                    }
+
+                    grille[y - 1][x - 1] = symbole;
+                }
+                else
+                {
+                    printf("Au tour de l'ordinateur (O)\n");
+                    jouerCoupOrdinateur(grille);
+                }
+
+                afficherGrille(grille);
+
+                if (verifierVictoire(grille, symbole))
+                {
+                    printf("%s gagne !\n\n", nomActuel);
+                    break;
+                }
+
+                if (tour == 8)
+                {
+                    printf("Match nul !\n\n");
+                    break;
+                }
+
+                joueurActuel = 1 - joueurActuel;
+            }
         }
-
-        afficherGrille(grille);
-
-        if (verifierVictoire(grille, symbole))
-        {
-            printf("%s gagne !\n\n", nomActuel);
-            break;
-        }
-
-        if (tour == 8)
-        {
-            printf("Match nul !\n\n");
-            break;
-        }
-
-        joueurActuel = 1 - joueurActuel;
-    }
-}
         else if (choix == 3)
         {
             printf("Au revoir !\n");
