@@ -35,7 +35,7 @@ void initialiserGrille(char grille[3][3])
     }
 }
 /* Affiche la grille avec les numeros de colonnes et de lignes. */
-/* Bonus : X en rouge et O en bleu. */
+/* Bonus : X en mauve et O en jaune. */
 void afficherGrille(char grille[3][3])
 {
     printf("\n    1   2   3\n");
@@ -47,11 +47,11 @@ void afficherGrille(char grille[3][3])
         {
             if (grille[i][j] == 'X')
             {
-                printf(" \033[31mX\033[0m |");
+                printf(" \033[35mX\033[0m |");
             }
             else if (grille[i][j] == 'O')
             {
-                printf(" \033[34mO\033[0m |");
+                printf(" \033[33mO\033[0m |");
             }
             else
             {
@@ -62,6 +62,80 @@ void afficherGrille(char grille[3][3])
     }
     printf("  +---+---+---+\n\n");
 }
+
+/* Affiche la grille finale avec l'alignement gagnant en vert. */
+void afficherGrilleGagnante(char grille[3][3], char symbole)
+{
+    int gagnante[3][3] = {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}};
+
+    for (int i = 0; i < 3; i++)
+    {
+        if (grille[i][0] == symbole &&
+            grille[i][1] == symbole &&
+            grille[i][2] == symbole)
+        {
+            gagnante[i][0] = 1;
+            gagnante[i][1] = 1;
+            gagnante[i][2] = 1;
+        }
+
+        if (grille[0][i] == symbole &&
+            grille[1][i] == symbole &&
+            grille[2][i] == symbole)
+        {
+            gagnante[0][i] = 1;
+            gagnante[1][i] = 1;
+            gagnante[2][i] = 1;
+        }
+    }
+
+    if (grille[0][0] == symbole &&
+        grille[1][1] == symbole &&
+        grille[2][2] == symbole)
+    {
+        gagnante[0][0] = 1;
+        gagnante[1][1] = 1;
+        gagnante[2][2] = 1;
+    }
+
+    if (grille[0][2] == symbole &&
+        grille[1][1] == symbole &&
+        grille[2][0] == symbole)
+    {
+        gagnante[0][2] = 1;
+        gagnante[1][1] = 1;
+        gagnante[2][0] = 1;
+    }
+
+    printf("\n    1   2   3\n");
+    for (int i = 0; i < 3; i++)
+    {
+        printf("  +---+---+---+\n");
+        printf("%d |", i + 1);
+        for (int j = 0; j < 3; j++)
+        {
+            if (gagnante[i][j])
+            {
+                printf("\033[42m %c \033[0m|", grille[i][j]);
+            }
+            else if (grille[i][j] == 'X')
+            {
+                printf(" \033[35mX\033[0m |");
+            }
+            else if (grille[i][j] == 'O')
+            {
+                printf(" \033[33mO\033[0m |");
+            }
+            else
+            {
+                printf("   |");
+            }
+        }
+        printf("\n");
+    }
+    printf("  +---+---+---+\n\n");
+}
+
 /* Demande un nom en un seul mot et refuse un nom vide. */
 void lireNom(char nom[50], const char *message)
 {
@@ -303,13 +377,14 @@ int main(void)
                 }
 
                 grille[y - 1][x - 1] = symbole;
-                afficherGrille(grille);
-
                 if (verifierVictoire(grille, symbole))
                 {
+                    afficherGrilleGagnante(grille, symbole);
                     printf("%s gagne !\n\n", nomActuel);
                     break;
                 }
+
+                afficherGrille(grille);
 
                 if (tour == 8)
                 {
@@ -365,13 +440,14 @@ int main(void)
                     jouerCoupOrdinateur(grille);
                 }
 
-                afficherGrille(grille);
-
                 if (verifierVictoire(grille, symbole))
                 {
+                    afficherGrilleGagnante(grille, symbole);
                     printf("%s gagne !\n\n", nomActuel);
                     break;
                 }
+
+                afficherGrille(grille);
 
                 if (tour == 8)
                 {
